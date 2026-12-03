@@ -28,6 +28,9 @@ locals {
   region_read_replica    = coalesce(var.region_read_replica, local.region_master_instance)
   zone_master_instance   = format("%s-%s", local.region_master_instance, var.zone_master_instance)
   zone_read_replica      = format("%s-%s", local.region_read_replica, var.zone_read_replica)
+  secondary_zone_master_instance = (
+    var.secondary_zone_master_instance == null ? null : format("%s-%s", local.region_master_instance, var.secondary_zone_master_instance)
+  )
   read_replica_authorized_networks = [
     for authorized_network in var.authorized_networks_read_replica : {
       name  = authorized_network.display_name
@@ -73,6 +76,7 @@ module "google_mysql_db" {
   database_version                = var.db_version
   region                          = local.region_master_instance
   zone                            = local.zone_master_instance
+  secondary_zone                  = local.secondary_zone_master_instance
   availability_type               = var.highly_available ? "REGIONAL" : null
   tier                            = var.instance_size_master_instance
   edition                         = local.edition_master_instance
