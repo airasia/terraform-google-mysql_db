@@ -238,6 +238,12 @@ variable "zone_master_instance" {
   default     = "a"
 }
 
+variable "secondary_zone_master_instance" {
+  description = "The zone-letter for the standby (failover) instance of the master when \"var.highly_available\" is true. Options are \"a\" or \"b\" or \"c\" or \"d\" and must differ from \"var.zone_master_instance\". Defaults to null, which lets GCP choose the standby zone. See https://cloud.google.com/sql/docs/mysql/high-availability."
+  type        = string
+  default     = null
+}
+
 variable "zone_read_replica" {
   description = "The zone-letter to launch the ReadReplica instance(s) in. Options are \"a\" or \"b\" or \"c\" or \"d\". See https://cloud.google.com/compute/docs/regions-zones."
   type        = string
